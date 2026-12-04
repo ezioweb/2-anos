@@ -86,12 +86,9 @@ export function App() {
             </header>
             <div className="couple">
               {(['Ezio', 'Anna Laura'] as const).map((name, index) => (
-                <motion.span className={`name name-${index}`} key={name}
-                  initial={reduced ? false : { opacity: 0, y: 9 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: reduced ? 0 : .85, delay: reduced ? 0 : .12 + index * .35 }}>
+                <span className={`name name-${index}`} key={name}>
                   {name}
-                </motion.span>
+                </span>
               ))}
               <div className="heart-area">
                 <div className="halo" aria-hidden="true"><i /><i /><i /><i /></div>
@@ -109,7 +106,7 @@ export function App() {
           </motion.section>
         )}
       </AnimatePresence>
-      {phase === 'letter' && <Letter reduced={reduced} onReplay={replay} />}
+      {phase === 'letter' && <Letter onReplay={replay} />}
     </main>
   )
 }

@@ -103,9 +103,10 @@ button:focus-visible { outline: 2px solid #ffdaaa; outline-offset: 6px; }
   z-index: 1;
   font: clamp(1.78rem, 5.6vw, 4.25rem)/1 "Allura", cursive;
   text-shadow: 0 3px 24px #fc748b5c;
+  animation: reveal .85s ease-out .12s both;
 }
 .name-0 { grid-column: 1; grid-row: 1; justify-self: end; }
-.name-1 { grid-column: 3; grid-row: 1; justify-self: start; }
+.name-1 { grid-column: 3; grid-row: 1; justify-self: start; animation-delay: .47s; }
 .heart-area {
   position: relative;
   grid-column: 2;
@@ -172,6 +173,16 @@ button:focus-visible { outline: 2px solid #ffdaaa; outline-offset: 6px; }
   font-weight: 600;
   line-height: 1.28;
 }
+.letter { animation: flip .84s cubic-bezier(.2, .72, .23, 1) both; }
+.letter > .reveal { animation: reveal .45s ease-out var(--reveal-delay) both; }
+@keyframes flip {
+  from { transform: rotateY(-106deg) scale(.88); opacity: 0; }
+  to { transform: rotateY(0) scale(1); opacity: 1; }
+}
+@keyframes reveal {
+  from { transform: translateY(9px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
 .letter::before {
   content: "";
   position: absolute;
@@ -215,6 +226,6 @@ button:focus-visible { outline: 2px solid #ffdaaa; outline-offset: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star, .rain, .heart-art { animation: none; }
+  .star, .rain, .heart-art, .name, .letter, .letter > .reveal { animation: none; }
   .replay { transition: none; }
 }
