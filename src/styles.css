@@ -101,7 +101,7 @@ button:focus-visible { outline: 2px solid #ffdaaa; outline-offset: 6px; }
 }
 .name {
   z-index: 1;
-  font: clamp(1.78rem, 5.6vw, 4.65rem)/1 "Allura", cursive;
+  font: clamp(1.78rem, 5.6vw, 4.25rem)/1 "Allura", cursive;
   text-shadow: 0 3px 24px #fc748b5c;
 }
 .name-0 { grid-column: 1; grid-row: 1; justify-self: end; }
@@ -209,6 +209,10 @@ button:focus-visible { outline: 2px solid #ffdaaa; outline-offset: 6px; }
 }
 .replay:hover { background-color: #e9c6c8; }
 .replay:focus-visible { outline-color: #842b48; }
+
+@media (min-width: 760px) {
+  .name { white-space: nowrap; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .star, .rain, .heart-art { animation: none; }
