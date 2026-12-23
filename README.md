@@ -1,6 +1,6 @@
 # Dois anos de nós ❤️
 
-Página comemorativa de Ezio e Anna Laura, feita com React, TypeScript, Vite, Tailwind CSS e Motion. As fontes, o favicon e a imagem de compartilhamento são servidos com o próprio site.
+Página comemorativa de Ezio e Anna Laura, feita com Next.js 16.2.12 (App Router), React, TypeScript, Tailwind CSS e Motion. As fontes, o favicon e a imagem de compartilhamento são servidos com o próprio site.
 
 ## Executar no Codespaces
 
@@ -11,18 +11,17 @@ npm ci
 npm run dev
 ```
 
-Abra a porta 5173 pela aba **Ports** do Codespaces. Para compilar e conferir o resultado de produção:
+Abra a porta 3000 pela aba **Ports** do Codespaces. Para gerar o site estático em `out/`:
 
 ```sh
 npm run build
-npm run preview
 ```
 
 ## Manutenção
 
-- Edite a carta em `src/Letter.tsx` e os nomes, o título e as datas em `src/App.tsx`.
-- Ajuste a aparência em `src/styles.css` e as partículas em `src/Atmosphere.tsx`.
-- Se mudar o endereço público, atualize `og:url` e `og:image` em `index.html`. Para trocar a imagem do WhatsApp, substitua `public/compartilhar.png` e mantenha as dimensões declaradas nos metadados.
+- Edite a carta em `src/app/Letter.tsx` e os nomes, o título e as datas em `src/app/page.tsx`.
+- Ajuste a aparência em `src/app/styles.css` e as partículas em `src/app/Atmosphere.tsx`.
+- Se mudar o endereço público, atualize `url` em `src/app/layout.tsx` e `basePath` em `next.config.ts`. Para trocar a imagem do WhatsApp, substitua `public/compartilhar.png` e mantenha as dimensões declaradas nos metadados.
 
 ## Publicação
 

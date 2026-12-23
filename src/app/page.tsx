@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Atmosphere, Burst, makeBurst } from './Atmosphere'
@@ -26,7 +28,7 @@ function Heart() {
   )
 }
 
-export function App() {
+export default function Page() {
   const reduced = Boolean(useReducedMotion())
   const [phase, setPhase] = useState<'intro' | 'burst' | 'letter'>('intro')
   const [pieces, setPieces] = useState<ReturnType<typeof makeBurst>>([])
